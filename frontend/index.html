@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Mario Digit Quest — Handwritten Digit Dataset Game</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Animated Mario Overworld Sky & Scenery -->
+  <div class="world-backdrop" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="hill hill-1"></div>
+    <div class="hill hill-2"></div>
+    <div class="bush bush-1"></div>
+    <div class="bush bush-2"></div>
+    <div class="warp-pipe-decor warp-pipe-left">
+      <div class="pipe-rim"></div>
+      <div class="pipe-body"></div>
+    </div>
+    <div class="warp-pipe-decor warp-pipe-right">
+      <div class="pipe-rim"></div>
+      <div class="pipe-body"></div>
+    </div>
+    <div class="ground-strip"></div>
+  </div>
+
+  <!-- Persistent Arcade HUD & Navigation -->
+  <header class="arcade-hud">
+    <div class="hud-inner">
+      <a href="#landing" class="brand-logo" data-route="landing">
+        <span class="brand-q-badge">?</span>
+        <span class="brand-text">
+          <strong>MARIO DIGIT</strong>
+          <small>CNN QUEST 0–9</small>
+        </span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary navigation">
+        <button class="nav-pill" data-route="landing">Home</button>
+        <button class="nav-pill" data-route="play">Play</button>
+        <button class="nav-pill" data-route="dashboard">Dashboard</button>
+        <button class="nav-pill" data-route="leaderboard">Leaderboard</button>
+        <button class="nav-pill" data-route="admin">Admin</button>
+      </nav>
+
+      <div class="hud-right">
+        <div id="hud-player-stats" class="hud-stats hidden">
+          <div class="hud-stat" title="Total Coins">
+            <span class="hud-coin-dot"></span>
+            <span id="hud-coins">x0</span>
+          </div>
+          <div class="hud-stat" title="Total Score">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score">000000</span>
+          </div>
+          <div class="hud-stat hud-world-pill" title="Current Mario World">
+            <span id="hud-world">W1-1</span>
+          </div>
+          <button id="hud-profile-btn" class="hud-avatar-btn" data-route="dashboard" title="View Player Dashboard">
+            <span id="hud-avatar-icon"></span>
+            <span id="hud-username">Hero</span>
+          </button>
+        </div>
+
+        <div class="hud-audio-controls">
+          <button id="toggle-bgm-btn" class="audio-btn active" title="Toggle 8-bit Music" aria-label="Toggle Background Music">
+            🎵 <span class="audio-label">BGM ON</span>
+          </button>
+          <button id="toggle-sfx-btn" class="audio-btn active" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+            🔊 <span class="audio-label">SFX ON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Page App Container -->
+  <main id="app-root" class="app-container">
+    <div class="loading-card game-card">
+      <div class="q-block-mini bounce">?</div>
+      <p>Loading Mushroom Kingdom...</p>
+    </div>
+  </main>
+
+  <!-- Floating Reward & Celebration Container -->
+  <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+  <div id="celebration-overlay" class="celebration-overlay hidden" role="dialog" aria-modal="true"></div>
+
+  <script src="/js/audio.js"></script>
+  <script src="/js/sprites.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/canvas.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
